@@ -1,15 +1,19 @@
-package co.edu.udistrital.controller;// PAQUETE: com.edu.udistrital.controller
-import co.edu.udistrital.view.TurnoView; // 🔴 El Controlador depende de la Vista (¡CICLO!)
+package co.edu.udistrital.controller;// PAQUETE: co.udistrital.controller;
 
-public class TurnoController {
+import co.edu.udistrital.view.TurnoView;
+import co.edu.udistrital.view.ITurnoListener; // Dependencia unidireccional (Controlador -> Vista)
+
+// 3. El Controlador implementa la interfaz de la Vista
+public class TurnoController implements ITurnoListener {
     private TurnoView view;
 
     public TurnoController(TurnoView view) {
         this.view = view;
+        this.view.setListener(this); // El controlador se suscribe a la vista
     }
 
-    // El controlador hace la lógica y luego actualiza la vista
-    public void guardarTurno() {
+    @Override
+    public void onGuardarTurno() {
         // ... lógica para guardar en base de datos ...
         view.mostrarMensaje("Turno guardado con éxito");
     }

@@ -13,7 +13,6 @@ public class Main {
         // 2. Creamos el Controlador y le pasamos la Vista
         // Al hacer esto, el Controlador se suscribe a los eventos de la Vista
         TurnoController controlador = new TurnoController(vista);
-        vista.setController(controlador);
 
         // 3. Simulamos la interacción del usuario
         System.out.println("\n[Usuario hace clic en el botón 'Guardar Turno']");

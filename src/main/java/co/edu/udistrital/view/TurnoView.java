@@ -3,15 +3,17 @@ package co.edu.udistrital.view;// PAQUETE: com.hospital.views
 import co.edu.udistrital.controller.TurnoController; // 🔴 La Vista depende del Controlador
 
 public class TurnoView {
-    private TurnoController controller;
+    // 2. La vista ahora depende de la interfaz, no del controlador
+    private ITurnoListener listener; 
 
-    public void setController(TurnoController controller) {
-        this.controller = controller;
+    public void setListener(ITurnoListener listener) {
+        this.listener = listener;
     }
 
-    // Cuando el usuario presiona el botón, la vista llama al controlador
     public void alHacerClicEnGuardar() {
-        controller.guardarTurno(); 
+        if (listener != null) {
+            listener.onGuardarTurno();
+        }
     }
 
     public void mostrarMensaje(String mensaje) {
